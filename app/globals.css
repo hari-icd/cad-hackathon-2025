@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-archivo: var(--font-archivo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
+}
+
+/* Custom font classes for pixel-perfect typography */
+.font-archivo {
+  font-family: var(--font-archivo), sans-serif;
+}
+
+/* Ensure proper letter spacing adjustments */
+.adjustLetterSpacing {
+  letter-spacing: inherit;
+}
+
+/* Enhanced mobile touch interactions */
+@media (max-width: 1024px) {
+  /* Increase touch targets for mobile */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better focus states for mobile */
+  button:focus, a:focus {
+    outline: 2px solid #371b97;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Improved hover states for desktop */
+@media (hover: hover) {
+  button:hover, a:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Better active states for touch devices */
+button:active, a:active {
+  transform: translateY(0);
+}
+
+/* Enhanced focus styles for better accessibility */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #371b97;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(55, 27, 151, 0.1);
+}
